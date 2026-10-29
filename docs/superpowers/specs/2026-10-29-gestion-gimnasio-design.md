@@ -53,7 +53,7 @@ La colección users/{uid} se crea cuando una feature la necesite; la versión 1 
 
 - Cualquier usuario autenticado puede leer los gimnasios (nombre, cuota y datos de configuración) para poder buscarlos.
 - Un alumno solo lee y escribe sus propios `workoutLogs`. No puede modificar su estado, `pagadoHasta`, pagos ni rutina. Puede crear su propia solicitud con estado `pendiente`.
-- Solo el dueño del gimnasio lee y modifica los datos de ese gimnasio y de sus alumnos.
+- Solo el dueño modifica el gimnasio y lee/modifica los datos de sus alumnos; cualquier usuario autenticado puede leer el gimnasio (ver arriba).
 - Un alumno no puede leer datos de otros alumnos.
 
 Al no haber backend propio, las reglas son la única validación del servidor y se prueban de forma explícita.
