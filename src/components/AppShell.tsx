@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { logOut } from '@/features/auth/authApi'
+import { OwnerNav } from '@/features/members/OwnerNav'
 import { GymSwitcher } from '@/features/session/GymSwitcher'
 import { OfflineBanner } from './OfflineBanner'
 
@@ -17,6 +18,7 @@ export function AppShell() {
       <main className="flex-1 p-4">
         <Outlet />
       </main>
+      <OwnerNav />
     </div>
   )
 }
