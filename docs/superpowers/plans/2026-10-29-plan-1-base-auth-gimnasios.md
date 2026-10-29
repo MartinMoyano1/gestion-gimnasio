@@ -61,7 +61,7 @@ src/
   features/
     auth/   auth-context.tsx, authApi.ts, authErrors.ts (+ test), LoginPage.tsx
     session/ SessionProvider.tsx, GymSwitcher.tsx, routing.tsx
-    gyms/   gymForm.ts (+ test), gymSearch.ts (+ test), gymsApi.ts, GymForm.tsx,
+    gyms/   gymForm.ts (+ test), gymSearch.ts (+ test), gymsApi.ts, GymFormView.tsx,
             CreateGymPage.tsx, JoinGymPage.tsx, GymSettingsPage.tsx, OnboardingPage.tsx
     members/ membersApi.ts, useGymMembers.ts, statusLabels.ts, StatusPage.tsx,
              RequestsPage.tsx, MembersPage.tsx, AdminHomePage.tsx, OwnerNav.tsx,
@@ -2123,7 +2123,7 @@ git commit -m "feat: sesión, navegación, selector de gimnasio y banner offline
 ### Task 9: Crear gimnasio, buscar y pedir unirse
 
 **Files:**
-- Create: `src/features/members/statusLabels.ts`, `src/features/members/membersApi.ts`, `src/features/gyms/GymForm.tsx`, `src/features/gyms/CreateGymPage.tsx`, `src/features/gyms/JoinGymPage.tsx`, `src/features/members/StatusPage.tsx`
+- Create: `src/features/members/statusLabels.ts`, `src/features/members/membersApi.ts`, `src/features/gyms/GymFormView.tsx`, `src/features/gyms/CreateGymPage.tsx`, `src/features/gyms/JoinGymPage.tsx`, `src/features/members/StatusPage.tsx`
 - Modify: `src/features/gyms/gymsApi.ts`, `src/App.tsx`
 
 **Interfaces:**
@@ -2246,7 +2246,7 @@ export async function cancelRequest(gymId: string, uid: string): Promise<void> {
 }
 ```
 
-- [ ] **Step 3: Crear `GymForm.tsx`**
+- [ ] **Step 3: Crear `GymFormView.tsx`**
 
 ```tsx
 import { useState, type FormEvent } from 'react'
@@ -2345,7 +2345,7 @@ export function GymForm({ initial, submitLabel, onSubmit }: GymFormProps) {
 import { useNavigate } from 'react-router-dom'
 import { useRequiredUser } from '@/features/auth/auth-context'
 import { useSession } from '@/features/session/SessionProvider'
-import { GymForm } from './GymForm'
+import { GymForm } from './GymFormView'
 import { createGym } from './gymsApi'
 
 export function CreateGymPage() {
@@ -2912,7 +2912,7 @@ export function AdminHomePage() {
 import { useState } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { useSession } from '@/features/session/SessionProvider'
-import { GymForm } from './GymForm'
+import { GymForm } from './GymFormView'
 import { updateGym } from './gymsApi'
 
 export function GymSettingsPage() {
