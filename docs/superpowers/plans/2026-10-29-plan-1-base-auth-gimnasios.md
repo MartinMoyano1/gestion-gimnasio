@@ -21,7 +21,7 @@
 - Estados de membresía: `pendiente | activo | rechazado | inactivo` (en código: `pending | active | rejected | inactive`).
 - Mobile-first: zonas táctiles de al menos 44 px (`h-11`); el input usa `text-base` para que iOS no haga zoom.
 - Versiones validadas para este plan: Node 24, npm 11, Java 21 (solo para el emulador de Firestore).
-- Los emuladores usan los puertos 8080 (Firestore) y 9099 (Auth): `npm run test:rules` y `npm run test:e2e` **no se pueden correr a la vez**.
+- Los emuladores usan los puertos 8085 (Firestore) y 9099 (Auth): `npm run test:rules` y `npm run test:e2e` **no se pueden correr a la vez**.
 - Proyecto de emuladores: `demo-gimnasio` (el prefijo `demo-` evita pedir credenciales reales).
 
 ### Desvíos respecto del spec (se documentan en la Tarea 12)
@@ -443,7 +443,7 @@ VITE_USE_EMULATORS=true
   },
   "emulators": {
     "auth": { "host": "127.0.0.1", "port": 9099 },
-    "firestore": { "host": "127.0.0.1", "port": 8080 },
+    "firestore": { "host": "127.0.0.1", "port": 8085 },
     "ui": { "enabled": false }
   }
 }
@@ -535,7 +535,7 @@ export const db = initializeFirestore(app, {
 
 if (useEmulators) {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
-  connectFirestoreEmulator(db, '127.0.0.1', 8080)
+  connectFirestoreEmulator(db, '127.0.0.1', 8085)
 }
 ```
 
@@ -1036,7 +1036,7 @@ let env: RulesTestEnvironment
 beforeAll(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-gimnasio',
-    firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 },
+    firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8085 },
   })
 })
 
@@ -3050,7 +3050,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'npx firebase emulators:start --only auth,firestore --project demo-gimnasio',
-      url: 'http://127.0.0.1:8080',
+      url: 'http://127.0.0.1:8085',
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
     },
@@ -3076,7 +3076,7 @@ En `package.json`, dentro de `"scripts"`, agregá:
 import { expect, test, type Browser, type Page } from '@playwright/test'
 
 async function clearEmulators() {
-  await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-gimnasio/databases/(default)/documents', {
+  await fetch('http://127.0.0.1:8085/emulator/v1/projects/demo-gimnasio/databases/(default)/documents', {
     method: 'DELETE',
   })
   await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-gimnasio/accounts', { method: 'DELETE' })
@@ -3152,7 +3152,7 @@ test('el dueño rechaza la solicitud y el alumno ve el rechazo', async ({ browse
 
 - [ ] **Step 4: Ejecutar**
 
-Asegurate de no tener otros emuladores corriendo (puertos 8080 y 9099 libres).
+Asegurate de no tener otros emuladores corriendo (puertos 8085 y 9099 libres).
 Run: `npm run test:e2e`
 Expected: `2 passed`. Si falla, abrí el trace con `npx playwright show-trace test-results/<carpeta>/trace.zip` y corregí la causa (selector, texto o regla), no relajes la aserción.
 
