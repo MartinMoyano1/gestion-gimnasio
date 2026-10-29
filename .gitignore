@@ -1,11 +1,16 @@
 node_modules/
 dist/
+dev-dist/
 .firebase/
 .env
 .env.*
 !.env.example
+!.env.emulator
 *.log
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+*.tsbuildinfo
+playwright-report/
+test-results/
 .DS_Store
