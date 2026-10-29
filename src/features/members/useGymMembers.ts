@@ -18,7 +18,7 @@ export function useGymMembers(gymId: string | null): State {
       setState({ members: [], loading: false, error: null })
       return
     }
-    setState((prev) => ({ ...prev, loading: true }))
+    setState({ members: [], loading: true, error: null })
     return onSnapshot(
       collection(db, 'gyms', gymId, 'members'),
       (snap) => {
