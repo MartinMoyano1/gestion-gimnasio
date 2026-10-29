@@ -6,6 +6,7 @@ import { resolveHome, type HomeTarget, type MembershipRef } from '@/lib/home'
 import type { Gym, MemberStatus } from '@/lib/types'
 import { useRequiredUser } from '@/features/auth/auth-context'
 import { gymFromSnap } from '@/features/gyms/gymsApi'
+import { SessionErrorScreen } from './SessionErrorScreen'
 
 interface SessionState {
   ownedGyms: Gym[]
@@ -27,6 +28,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [memberships, setMemberships] = useState<MembershipRef[] | null>(null)
   const [memberGyms, setMemberGyms] = useState<Record<string, Gym>>({})
   const [preferredGymId, setPreferredGymId] = useState<string | null>(() => localStorage.getItem(storageKey))
+  const [loadError, setLoadError] = useState(false)
 
   // Gimnasios de los que el usuario es dueño.
   useEffect(() => {
@@ -35,7 +37,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       (snap) => setOwnedGyms(snap.docs.map(gymFromSnap)),
       (error) => {
         console.error(error)
-        setOwnedGyms([])
+        setLoadError(true)
       },
     )
   }, [user.uid])
@@ -50,7 +52,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         ),
       (error) => {
         console.error(error)
-        setMemberships([])
+        setLoadError(true)
       },
     )
   }, [user.uid])
@@ -95,6 +97,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [ownedGyms, memberships, memberGyms, preferredGymId, storageKey])
 
+  if (loadError) return <SessionErrorScreen onRetry={() => window.location.reload()} />
   if (!value) return <FullScreenLoader />
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
