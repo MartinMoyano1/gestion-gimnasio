@@ -31,14 +31,16 @@ Al registrarse, el usuario elige "Crear mi gimnasio" o "Unirme a un gimnasio".
 ## 4. Modelo de datos (Firestore)
 
 ```
-users/{uid}                      nombre, email, foto
-gyms/{gymId}                     nombre, ownerUid, cuotaMensual, moneda, diasAvisoVencimiento
-  members/{uid}                  estado: pendiente | activo | rechazado | inactivo
-                                 pagadoHasta (fecha), fechaAlta
+gyms/{gymId}                     nombre, ownerUid, cuotaMensual, moneda, diasAvisoVencimiento, createdAt
+  members/{uid}                  uid, estado: pendiente | activo | rechazado | inactivo,
+                                 nombre, email, foto (copia del perfil al pedir ingreso),
+                                 fechaAlta, pagadoHasta (fecha o null)
     payments/{id}                monto, fechaPago, periodoDesde, periodoHasta
     routines/{id}                nombre, días → ejercicios (series, reps, pesoObjetivo)
     workoutLogs/{id}             fecha, ejercicios → series reales (reps, peso), editadoPor
 ```
+
+La colección users/{uid} se crea cuando una feature la necesite; la versión 1 usa la copia del perfil guardada en members.
 
 ### Derivados
 
@@ -49,7 +51,7 @@ gyms/{gymId}                     nombre, ownerUid, cuotaMensual, moneda, diasAvi
 
 ## 5. Seguridad (reglas de Firestore)
 
-- Cualquier usuario autenticado puede buscar gimnasios (solo datos públicos: nombre).
+- Cualquier usuario autenticado puede leer los gimnasios (nombre, cuota y datos de configuración) para poder buscarlos.
 - Un alumno solo lee y escribe sus propios `workoutLogs`. No puede modificar su estado, `pagadoHasta`, pagos ni rutina. Puede crear su propia solicitud con estado `pendiente`.
 - Solo el dueño del gimnasio lee y modifica los datos de ese gimnasio y de sus alumnos.
 - Un alumno no puede leer datos de otros alumnos.
