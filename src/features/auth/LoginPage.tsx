@@ -105,7 +105,7 @@ export function LoginPage() {
             {isLogin ? '¿No tenés cuenta? ' : '¿Ya tenés cuenta? '}
             <button
               type="button"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center px-2 font-medium text-primary underline-offset-4 hover:underline"
               onClick={() => {
                 setMode(isLogin ? 'signup' : 'login')
                 setError(null)
