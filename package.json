@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "capture:ui": "playwright test -c playwright.capture.config.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-gimnasio \"vitest run --config vitest.rules.config.ts\"",
     "generate-pwa-assets": "pwa-assets-generator"
   },

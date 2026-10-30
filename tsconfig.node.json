@@ -18,6 +18,7 @@
     "vitest.rules.config.ts",
     "pwa-assets.config.ts",
     "playwright.config.ts",
+    "playwright.capture.config.ts",
     "tests",
     "e2e"
   ]
