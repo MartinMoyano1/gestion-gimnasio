@@ -14,7 +14,7 @@ export function UserMenu() {
         <button
           type="button"
           aria-label="Menú de usuario"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           <Avatar name={profile.displayName} size="md" />
         </button>
@@ -23,7 +23,7 @@ export function UserMenu() {
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-56 rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95"
+          className="z-50 min-w-56 max-w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95"
         >
           <div className="px-3 py-2">
             <p className="truncate text-sm font-semibold">{profile.displayName}</p>

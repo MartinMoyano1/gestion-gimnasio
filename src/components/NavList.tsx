@@ -34,7 +34,10 @@ export function NavList({ items, orientation }: NavListProps) {
               </span>
             ) : null}
           </span>
-          <span>{item.label}</span>
+          <span>
+            {item.label}
+            {item.badge ? <span className="sr-only"> pendientes</span> : null}
+          </span>
         </NavLink>
       ))}
     </>

@@ -1,4 +1,12 @@
-import { expect, type Browser, type Page } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
+
+// Contextos abiertos por newPage; se cierran después de cada test para que no queden
+// oyentes de Firestore/Auth vivos contra datos del emulador ya borrados.
+const openContexts: BrowserContext[] = []
+
+test.afterEach(async () => {
+  await Promise.all(openContexts.splice(0).map((context) => context.close()))
+})
 
 export async function clearEmulators() {
   await fetch('http://127.0.0.1:8085/emulator/v1/projects/demo-gimnasio/databases/(default)/documents', {
@@ -13,6 +21,7 @@ export async function newPage(
   viewport?: { width: number; height: number },
 ): Promise<Page> {
   const context = await browser.newContext({ baseURL, viewport })
+  openContexts.push(context)
   return context.newPage()
 }
 

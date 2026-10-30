@@ -9,9 +9,11 @@ import { useGymMembers } from './useGymMembers'
 export function AdminHomePage() {
   const user = useRequiredUser()
   const { activeGym, activeGymId } = useSession()
-  const { members, loading } = useGymMembers(activeGymId)
+  const { members, loading, error } = useGymMembers(activeGymId)
   const pending = members.filter((m) => m.status === 'pending').length
   const active = members.filter((m) => m.status === 'active').length
+  // Si la lectura falla no mostramos un "0" engañoso: mostramos un guion.
+  const tileValue = (count: number) => (loading ? null : error ? '—' : count)
   const firstName = profileFromUser(user).displayName.split(' ')[0]
 
   return (
@@ -21,10 +23,10 @@ export function AdminHomePage() {
         <StatTile
           to="/admin/solicitudes"
           icon={Inbox}
-          value={loading ? null : pending}
+          value={tileValue(pending)}
           label="Solicitudes pendientes"
         />
-        <StatTile to="/admin/alumnos" icon={Users} value={loading ? null : active} label="Alumnos activos" />
+        <StatTile to="/admin/alumnos" icon={Users} value={tileValue(active)} label="Alumnos activos" />
       </div>
     </div>
   )

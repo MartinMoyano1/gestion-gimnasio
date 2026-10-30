@@ -9,7 +9,7 @@ export function SessionErrorScreen({ onRetry }: { onRetry: () => void }) {
           <TriangleAlert className="size-9" aria-hidden="true" />
         </div>
         <div role="alert" className="space-y-2">
-          <p className="display-title text-2xl">No pudimos cargar tus datos</p>
+          <h1 className="display-title text-2xl">No pudimos cargar tus datos</h1>
           <p className="text-sm text-muted-foreground">Revisá tu conexión e intentá de nuevo.</p>
         </div>
         <Button size="lg" onClick={onRetry}>
