@@ -57,10 +57,10 @@ export function RequestsPage() {
           {pending.map((member) => (
             <li key={member.uid}>
               <Card className="h-full">
-                <CardContent className="grid gap-4">
+                <CardContent className="grid grid-cols-1 gap-4">
                   <div className="flex items-center gap-3">
                     <Avatar name={member.displayName} size="lg" />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{member.displayName}</p>
                       <p className="truncate text-sm text-muted-foreground">{member.email}</p>
                     </div>
