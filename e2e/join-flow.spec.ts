@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { clearEmulators, createGym, newPage, requestToJoin, signUp } from './helpers'
+import { clearEmulators, closeOpenContexts, createGym, newPage, requestToJoin, signUp } from './helpers'
 
 test.beforeEach(async () => {
   await clearEmulators()
 })
+
+test.afterEach(closeOpenContexts)
 
 test('el alumno pide unirse, el dueño lo acepta y el alumno entra', async ({ browser, baseURL }) => {
   const owner = await newPage(browser, baseURL!)

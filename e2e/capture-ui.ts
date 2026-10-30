@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { clearEmulators, newPage, signUp } from './helpers'
+import { clearEmulators, closeOpenContexts, newPage, signUp } from './helpers'
 
 const SIZES = [
   { name: 'celu', width: 390, height: 844 },
@@ -9,6 +9,8 @@ const SIZES = [
 ] as const
 
 const OUT = path.resolve('.superpowers', 'ui-shots')
+
+test.afterEach(closeOpenContexts)
 
 for (const size of SIZES) {
   test(`capturas de la interfaz (${size.name})`, async ({ browser, baseURL }) => {

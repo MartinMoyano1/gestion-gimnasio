@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test'
-import { clearEmulators, createGym, newPage, signUp } from './helpers'
+import { clearEmulators, closeOpenContexts, createGym, newPage, signUp } from './helpers'
 
 const MOBILE = { width: 390, height: 844 }
 
@@ -13,6 +13,8 @@ async function expectTouchTarget(locator: Locator, label: string) {
 test.beforeEach(async () => {
   await clearEmulators()
 })
+
+test.afterEach(closeOpenContexts)
 
 test('los controles principales miden 44 px o más de alto en el celular', async ({ browser, baseURL }) => {
   const page = await newPage(browser, baseURL!, MOBILE)

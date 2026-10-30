@@ -1,12 +1,14 @@
-import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
+import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test'
 
 // Contextos abiertos por newPage; se cierran después de cada test para que no queden
 // oyentes de Firestore/Auth vivos contra datos del emulador ya borrados.
 const openContexts: BrowserContext[] = []
 
-test.afterEach(async () => {
+// Cada spec lo registra con test.afterEach(closeOpenContexts): un hook a nivel de módulo
+// solo se registraría en el primer spec que importe este archivo.
+export async function closeOpenContexts() {
   await Promise.all(openContexts.splice(0).map((context) => context.close()))
-})
+}
 
 export async function clearEmulators() {
   await fetch('http://127.0.0.1:8085/emulator/v1/projects/demo-gimnasio/databases/(default)/documents', {
