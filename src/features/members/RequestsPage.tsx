@@ -1,7 +1,12 @@
+import { Inbox } from 'lucide-react'
 import { useState } from 'react'
+import { Avatar } from '@/components/Avatar'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useSession } from '@/features/session/SessionProvider'
 import type { Member } from '@/lib/types'
 import { setMemberStatus } from './membersApi'
@@ -30,48 +35,59 @@ export function RequestsPage() {
   }
 
   return (
-    <div className="grid gap-4">
-      <h1 className="text-xl font-bold">Solicitudes</h1>
-      {(error || actionError) && (
-        <Alert variant="destructive">
-          <AlertDescription>{error ?? actionError}</AlertDescription>
-        </Alert>
-      )}
-      {loading && <p className="text-muted-foreground">Cargando…</p>}
-      {!loading && !error && pending.length === 0 && (
-        <p className="text-muted-foreground">No hay solicitudes pendientes.</p>
-      )}
-      <ul className="grid gap-3">
-        {pending.map((member) => (
-          <li key={member.uid}>
-            <Card>
-              <CardContent className="grid gap-3">
-                <div>
-                  <p className="font-medium">{member.displayName}</p>
-                  <p className="text-sm text-muted-foreground">{member.email}</p>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    disabled={busyUid === member.uid}
-                    aria-label={`Aceptar a ${member.displayName}`}
-                    onClick={() => void decide(member, 'active')}
-                  >
-                    Aceptar
-                  </Button>
-                  <Button
-                    variant="outline"
-                    disabled={busyUid === member.uid}
-                    aria-label={`Rechazar a ${member.displayName}`}
-                    onClick={() => void decide(member, 'rejected')}
-                  >
-                    Rechazar
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
-      </ul>
+    <div>
+      <PageHeader title="Solicitudes" description="Aceptá o rechazá a quienes quieren sumarse a tu gimnasio." />
+      <div className="grid gap-4">
+        {(error || actionError) && (
+          <Alert variant="destructive">
+            <AlertDescription>{error ?? actionError}</AlertDescription>
+          </Alert>
+        )}
+        {loading && (
+          <div className="grid gap-3 md:grid-cols-2" aria-busy="true">
+            <span className="sr-only">Cargando…</span>
+            <Skeleton className="h-36" />
+            <Skeleton className="h-36" />
+          </div>
+        )}
+        {!loading && !error && pending.length === 0 && (
+          <EmptyState icon={Inbox} message="No hay solicitudes pendientes." />
+        )}
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {pending.map((member) => (
+            <li key={member.uid}>
+              <Card className="h-full">
+                <CardContent className="grid gap-4">
+                  <div className="flex items-center gap-3">
+                    <Avatar name={member.displayName} size="lg" />
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">{member.displayName}</p>
+                      <p className="truncate text-sm text-muted-foreground">{member.email}</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button
+                      disabled={busyUid === member.uid}
+                      aria-label={`Aceptar a ${member.displayName}`}
+                      onClick={() => void decide(member, 'active')}
+                    >
+                      Aceptar
+                    </Button>
+                    <Button
+                      variant="outline"
+                      disabled={busyUid === member.uid}
+                      aria-label={`Rechazar a ${member.displayName}`}
+                      onClick={() => void decide(member, 'rejected')}
+                    >
+                      Rechazar
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }
