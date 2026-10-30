@@ -1,3 +1,4 @@
+import { LoaderCircle } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -41,7 +42,7 @@ export function GymForm({ initial, submitLabel, onSubmit }: GymFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4">
+    <form onSubmit={handleSubmit} className="grid gap-5">
       <div className="grid gap-2">
         <Label htmlFor="gym-name">Nombre del gimnasio</Label>
         <Input id="gym-name" value={values.name} onChange={set('name')} aria-invalid={!!errors.name} />
@@ -49,16 +50,25 @@ export function GymForm({ initial, submitLabel, onSubmit }: GymFormProps) {
       </div>
       <div className="grid gap-2">
         <Label htmlFor="gym-fee">Cuota mensual (ARS)</Label>
-        <Input
-          id="gym-fee"
-          type="number"
-          inputMode="decimal"
-          min={0}
-          step="any"
-          value={values.monthlyFee}
-          onChange={set('monthlyFee')}
-          aria-invalid={!!errors.monthlyFee}
-        />
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 font-semibold text-muted-foreground"
+          >
+            $
+          </span>
+          <Input
+            id="gym-fee"
+            className="pl-9"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            value={values.monthlyFee}
+            onChange={set('monthlyFee')}
+            aria-invalid={!!errors.monthlyFee}
+          />
+        </div>
         {errors.monthlyFee && <p className="text-sm text-destructive">{errors.monthlyFee}</p>}
       </div>
       <div className="grid gap-2">
@@ -80,7 +90,8 @@ export function GymForm({ initial, submitLabel, onSubmit }: GymFormProps) {
           <AlertDescription>{formError}</AlertDescription>
         </Alert>
       )}
-      <Button type="submit" disabled={busy}>
+      <Button type="submit" size="lg" disabled={busy} className="w-full md:w-auto md:justify-self-start">
+        {busy && <LoaderCircle className="animate-spin" aria-hidden="true" />}
         {submitLabel}
       </Button>
     </form>

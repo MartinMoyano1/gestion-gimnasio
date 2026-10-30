@@ -1,15 +1,20 @@
+import { Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { EmptyState } from '@/components/EmptyState'
+import { PageHeader } from '@/components/PageHeader'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useRequiredUser } from '@/features/auth/auth-context'
 import { MEMBER_STATUS_LABEL } from '@/features/members/statusLabels'
 import { profileFromUser, requestToJoin } from '@/features/members/membersApi'
 import { useSession } from '@/features/session/SessionProvider'
+import { initials } from '@/lib/avatar'
 import type { Gym } from '@/lib/types'
 import { filterGyms } from './gymSearch'
 import { listGyms } from './gymsApi'
@@ -53,40 +58,67 @@ export function JoinGymPage() {
   }
 
   return (
-    <div className="grid gap-4">
-      <h1 className="text-xl font-bold">Unirme a un gimnasio</h1>
-      <div className="grid gap-2">
-        <Label htmlFor="search">Buscar gimnasio</Label>
-        <Input id="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Nombre del gimnasio" />
+    <div>
+      <PageHeader eyebrow="Alumnos" title="Unirme a un gimnasio" description="Buscá el tuyo y pedí unirte." />
+      <div className="grid gap-5">
+        <div className="grid gap-2">
+          <Label htmlFor="search">Buscar gimnasio</Label>
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              id="search"
+              className="pl-11"
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+              placeholder="Nombre del gimnasio"
+            />
+          </div>
+        </div>
+        {error && (
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+        {gyms === null && (
+          <div className="grid gap-3" aria-busy="true">
+            <span className="sr-only">Cargando gimnasios…</span>
+            <Skeleton className="h-20" />
+            <Skeleton className="h-20" />
+            <Skeleton className="h-20" />
+          </div>
+        )}
+        {gyms !== null && visible.length === 0 && <EmptyState icon={Search} message="No encontramos gimnasios." />}
+        <ul className="grid gap-3">
+          {visible.map((gym) => {
+            const existing = memberships.find((m) => m.gymId === gym.id)
+            return (
+              <li key={gym.id}>
+                <Card>
+                  <CardContent className="flex items-center gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="display-number flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-lg text-primary-foreground"
+                    >
+                      {initials(gym.name)}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-semibold">{gym.name}</span>
+                    {existing ? (
+                      <Badge variant="secondary">{MEMBER_STATUS_LABEL[existing.status]}</Badge>
+                    ) : (
+                      <Button disabled={busyId !== null} onClick={() => void join(gym)}>
+                        Pedir unirme
+                      </Button>
+                    )}
+                  </CardContent>
+                </Card>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-      {gyms === null && <p className="text-muted-foreground">Cargando gimnasios…</p>}
-      {gyms !== null && visible.length === 0 && <p className="text-muted-foreground">No encontramos gimnasios.</p>}
-      <ul className="grid gap-3">
-        {visible.map((gym) => {
-          const existing = memberships.find((m) => m.gymId === gym.id)
-          return (
-            <li key={gym.id}>
-              <Card>
-                <CardContent className="flex items-center justify-between gap-3">
-                  <span className="font-medium">{gym.name}</span>
-                  {existing ? (
-                    <Badge variant="secondary">{MEMBER_STATUS_LABEL[existing.status]}</Badge>
-                  ) : (
-                    <Button disabled={busyId !== null} onClick={() => void join(gym)}>
-                      Pedir unirme
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            </li>
-          )
-        })}
-      </ul>
     </div>
   )
 }
