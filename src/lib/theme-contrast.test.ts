@@ -31,6 +31,7 @@ const pairs: Array<[string, string, number]> = [
   ['input', 'background', 3],
   ['input', 'card', 3],
   ['ring', 'background', 3],
+  ['ring', 'card', 3],
 ]
 
 describe('tema oscuro', () => {
