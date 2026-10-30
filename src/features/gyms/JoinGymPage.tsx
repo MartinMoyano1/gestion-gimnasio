@@ -60,7 +60,7 @@ export function JoinGymPage() {
   return (
     <div>
       <PageHeader eyebrow="Alumnos" title="Unirme a un gimnasio" description="Buscá el tuyo y pedí unirte." />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <div className="grid gap-2">
           <Label htmlFor="search">Buscar gimnasio</Label>
           <div className="relative">
@@ -91,24 +91,24 @@ export function JoinGymPage() {
           </div>
         )}
         {gyms !== null && visible.length === 0 && <EmptyState icon={Search} message="No encontramos gimnasios." />}
-        <ul className="grid gap-3">
+        <ul className="grid grid-cols-1 gap-3">
           {visible.map((gym) => {
             const existing = memberships.find((m) => m.gymId === gym.id)
             return (
-              <li key={gym.id}>
+              <li key={gym.id} className="min-w-0">
                 <Card>
-                  <CardContent className="flex items-center gap-4">
+                  <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3">
                     <span
                       aria-hidden="true"
                       className="display-number flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-lg text-primary-foreground"
                     >
                       {initials(gym.name)}
                     </span>
-                    <span className="min-w-0 flex-1 truncate font-semibold">{gym.name}</span>
+                    <span className="min-w-0 flex-1 basis-16 font-semibold break-words line-clamp-2">{gym.name}</span>
                     {existing ? (
-                      <Badge variant="secondary">{MEMBER_STATUS_LABEL[existing.status]}</Badge>
+                      <Badge variant="secondary" className="ml-auto">{MEMBER_STATUS_LABEL[existing.status]}</Badge>
                     ) : (
-                      <Button disabled={busyId !== null} onClick={() => void join(gym)}>
+                      <Button className="ml-auto" disabled={busyId !== null} onClick={() => void join(gym)}>
                         Pedir unirme
                       </Button>
                     )}
