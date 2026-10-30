@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'Gimnasio',
         description: 'Gestión de cuotas, rutinas y seguimiento para gimnasios',
         lang: 'es-AR',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#0b0d10',
+        background_color: '#0b0d10',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -35,5 +35,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    // Vitest vacía los .css por defecto; el test de contraste necesita leer el texto de index.css.
+    css: { include: [/src[\\/]index\.css/] },
   },
 })
