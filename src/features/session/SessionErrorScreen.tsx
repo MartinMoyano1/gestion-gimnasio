@@ -1,14 +1,20 @@
+import { TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function SessionErrorScreen({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="grid min-h-dvh place-items-center p-6">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <div role="alert" className="space-y-1">
-          <p className="text-lg font-semibold">No pudimos cargar tus datos</p>
+      <div className="flex max-w-sm flex-col items-center gap-6 text-center">
+        <div className="flex size-20 items-center justify-center rounded-full border border-border bg-card text-warning">
+          <TriangleAlert className="size-9" aria-hidden="true" />
+        </div>
+        <div role="alert" className="space-y-2">
+          <p className="display-title text-2xl">No pudimos cargar tus datos</p>
           <p className="text-sm text-muted-foreground">Revisá tu conexión e intentá de nuevo.</p>
         </div>
-        <Button onClick={onRetry}>Reintentar</Button>
+        <Button size="lg" onClick={onRetry}>
+          Reintentar
+        </Button>
       </div>
     </div>
   )
