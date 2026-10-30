@@ -35,7 +35,7 @@ Pasar de una interfaz shadcn casi sin personalizar (fondo blanco, tarjetas plana
 | `--secondary-foreground` / `--accent-foreground` | `#f4f4f5` | Texto sobre esas superficies |
 | `--muted-foreground` | `#9aa0ab` | Texto secundario |
 | `--border` | `#22262d` | Bordes de tarjetas |
-| `--input` | `#2a2f38` | Borde de campos |
+| `--input` | `#656d7b` | Borde de campos (contraste ≥ 3:1 contra fondo y tarjeta, verificado por test) |
 | `--ring` | `#ff5a1f` | Foco visible |
 | `--destructive` | `#f87171` | Errores (sobre fondo rojo translúcido) |
 | `--success` | `#22c55e` | Estado "al día" (Plan 2) |

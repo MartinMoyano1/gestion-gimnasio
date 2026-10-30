@@ -29,6 +29,7 @@ Los emuladores usan estos puertos: Firestore 8085 y Auth 9099. Están configurad
 | `npm test` | Lógica pura y componentes (Vitest) |
 | `npm run test:rules` | Reglas de seguridad de Firestore (emulador) |
 | `npm run test:e2e` | Flujos completos (Playwright + emuladores) |
+| `npm run capture:ui` | Captura cada pantalla en tamaño celu y compu en `.superpowers/ui-shots/` (no se sube al repositorio) para revisar el diseño |
 
 `test:rules` y `test:e2e` usan los mismos puertos: no los corras a la vez. Además, `test:e2e` reutiliza (y borra los datos de) los emuladores que ya estén corriendo en esos puertos.
 
@@ -41,3 +42,4 @@ Los emuladores usan estos puertos: Firestore 8085 y Auth 9099. Están configurad
 
 ## Diseño y planes
 Ver `docs/superpowers/specs/` y `docs/superpowers/plans/`.
+El diseño visual (paleta, tipografía, navegación y pantallas) está en `docs/superpowers/specs/2026-10-29-rediseno-ui-design.md`.
