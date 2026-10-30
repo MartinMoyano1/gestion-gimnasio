@@ -54,7 +54,10 @@ for (const size of SIZES) {
     await shot(student, '08-esperando')
 
     const nav = owner.getByRole('navigation', { name: 'Panel del dueño' })
-    await owner.reload() // la insignia de la navegación del dueño no se actualiza sola; se ve al recargar
+    // TODO: la insignia de Solicitudes no se actualiza sola (verificado con la nueva navegación: sigue
+    // sin aparecer sin recargar). Sospecha: useGymMembers no reintenta si el onSnapshot falla al montar.
+    // Es un tema de datos, fuera del alcance del rediseño; al recargar la insignia aparece.
+    await owner.reload()
     await expect(nav.getByRole('link', { name: /Solicitudes/ })).toContainText('1')
     await shot(owner, '09-panel-con-solicitud')
     await nav.getByRole('link', { name: /Solicitudes/ }).click()
